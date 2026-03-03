@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mindmap</title>
+    <link rel="stylesheet" href="mindmap.css" />
+  </head>
+  <body>
+    <div class="mindmap-container">
+      <div class="toolbar">
+        <h1>Mindmap</h1>
+        <div class="controls">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="🔍 Search nodes..."
+          />
+          <button id="addNodeBtn" class="btn btn-primary">+ Add Node</button>
+          <button id="autoAlignBtn" class="btn btn-secondary">
+            Auto Align
+          </button>
+          <label class="toggle-control" for="autoColorToggle">
+            <input type="checkbox" id="autoColorToggle" />
+            <span>Auto Color by Level</span>
+          </label>
+          <button id="saveBtn" class="btn btn-success">💾 Save as JSON</button>
+          <button id="loadBtn" class="btn btn-info">📂 Load from JSON</button>
+          <input
+            type="file"
+            id="fileInput"
+            accept=".json"
+            style="display: none"
+          />
+        </div>
+      </div>
+
+      <div class="canvas-wrapper">
+        <div id="mindmapCanvas" class="mindmap-canvas">
+          <svg id="connectionsSvg" class="connections-svg"></svg>
+        </div>
+      </div>
+
+      <div id="contextMenu" class="context-menu" style="display: none">
+        <button class="context-menu-item" data-action="add">Add Child</button>
+        <button class="context-menu-item" data-action="edit">Edit</button>
+        <button class="context-menu-item" data-action="delete">Delete</button>
+      </div>
+
+      <div id="nodeModal" class="modal" style="display: none">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 id="modalTitle">Edit Node</h2>
+            <button class="close-btn">&times;</button>
+          </div>
+          <div class="modal-body">
+            <input
+              type="text"
+              id="nodeInput"
+              placeholder="Node text"
+              maxlength="100"
+            />
+            <textarea
+              id="nodeDescription"
+              placeholder="Description (optional)"
+              maxlength="500"
+            ></textarea>
+            <div class="color-picker">
+              <label>Category Color:</label>
+              <div class="color-options">
+                <button
+                  class="color-btn"
+                  data-color="gray"
+                  style="background: #4a5568"
+                  title="Gray"
+                ></button>
+                <button
+                  class="color-btn"
+                  data-color="blue"
+                  style="background: #3b82f6"
+                  title="Blue"
+                ></button>
+                <button
+                  class="color-btn"
+                  data-color="green"
+                  style="background: #10b981"
+                  title="Green"
+                ></button>
+                <button
+                  class="color-btn"
+                  data-color="purple"
+                  style="background: #a855f7"
+                  title="Purple"
+                ></button>
+                <button
+                  class="color-btn"
+                  data-color="red"
+                  style="background: #ef4444"
+                  title="Red"
+                ></button>
+                <button
+                  class="color-btn"
+                  data-color="orange"
+                  style="background: #f97316"
+                  title="Orange"
+                ></button>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button id="cancelBtn" class="btn btn-secondary">Cancel</button>
+            <button id="saveNodeBtn" class="btn btn-primary">Save</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="confirmModal" class="modal" style="display: none">
+        <div class="modal-content modal-small">
+          <div class="modal-header">
+            <h2>Confirm Delete</h2>
+          </div>
+          <div class="modal-body">
+            <p>Are you sure? This will delete the node and all its children.</p>
+          </div>
+          <div class="modal-footer">
+            <button id="cancelDelete" class="btn btn-secondary">Cancel</button>
+            <button id="confirmDelete" class="btn btn-danger">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="mindmap.js"></script>
+  </body>
+</html>
